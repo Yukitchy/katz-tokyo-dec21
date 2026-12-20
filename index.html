@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your first day in Tokyo</title>
+<meta name="claude:search" content="A one-day route page for a family visit to Tokyo: breakfast at the Tsukiji fish market, a walk through Shibuya to PARCO, then a taiko drumming class. A sticky map on top zooms to each numbered stop as you scroll through the plan. Itinerary, day plan, guest guide."><meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:title" content="Your first day in Tokyo"><meta property="og:description" content="Monday, December 21: Tsukiji breakfast, Shibuya on foot, Pokémon and Nintendo at PARCO, and a taiko class.">
+<meta property="og:image" content="https://yukitchy.github.io/katz-tokyo-dec21/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://yukitchy.github.io/katz-tokyo-dec21/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yukitchy.github.io/katz-tokyo-dec21/og.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&amp;display=swap">
+<style>:root{--map-sea:#aadaff;--map-land:#f2f2f2;--bg:#ffffff;--ink:#1a1a1a;--mute:#5c5c5c;--line:#e6e6e6;--red:#e5382b;--shadow:#a8271d;--wash:#fde3df}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Hiragino Sans",sans-serif;font-weight:500;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.nw{white-space:nowrap}
+.credit summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--mute);list-style:none;padding:6px 0}
+.credit summary::-webkit-details-marker{display:none}
+.credit summary:after{content:"＋";margin-left:6px}
+.credit details[open] summary:after{content:"－"}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+em{font-style:normal;color:var(--red)}
+b{font-weight:900}
+.tt table{width:100%;border-collapse:collapse}
+.tt td{vertical-align:top}
+.st-mid .v{color:var(--red)}
+.nums .n{white-space:nowrap}
+.st-no{color:var(--mute)}
+.st-no .k{text-decoration:line-through}
+
+body{font-size:15px;line-height:1.8}
+.wrap{display:block}
+.mapbox{position:sticky;top:0;height:42vh;height:42svh;z-index:5;border-bottom:1px solid var(--ink);background:var(--line)}
+#map{position:absolute;inset:0}
+.leaflet-container{font-family:inherit;background:var(--line)}
+.leaflet-container{background:var(--bg)}
+.pin{width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.pk.on .pin{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px var(--wash)}
+.pk.on{z-index:1000!important}
+.lb{position:absolute;white-space:nowrap;font-size:13px;font-weight:900;line-height:1;color:var(--ink);background:var(--bg);padding:4px 6px;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
+.pk.on .lb{background:var(--red);color:var(--bg);box-shadow:none}
+.d-r{left:20px;top:0}.d-l{right:20px;top:0}.d-b{top:20px;left:50%;transform:translateX(-50%)}.d-t{bottom:20px;left:50%;transform:translateX(-50%)}
+.d-c{left:50%;top:50%;transform:translate(-50%,-50%)}
+.dial{position:absolute;right:12px;bottom:28px;z-index:600;display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:4px;max-width:calc(100% - 24px)}
+.nums-r{display:flex;gap:4px;min-width:0;padding:0 2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.nums-r::-webkit-scrollbar{display:none}
+.dial button{font:inherit;cursor:pointer;flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;scroll-snap-align:center}
+.dn{font-size:13px;font-weight:900;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.dn.on{background:var(--red);border-color:var(--red);color:var(--bg)}
+.ar{border:0;background:none;color:var(--ink);font-size:22px;font-weight:700;line-height:1}
+.ar:disabled{color:var(--line);cursor:default}
+.geo .lb{background:none;box-shadow:none;color:var(--mute);font-weight:700;font-size:13px;letter-spacing:.2em}
+.group .lb{font-size:14px}
+#map.far .city .lb{display:none}
+#map:not(.far) .group{display:none}
+.where{position:absolute;left:12px;top:12px;z-index:500;background:var(--bg);padding:7px 12px 8px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.18);line-height:1.35}
+.where small{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.where b{display:block;font-size:15px;font-weight:900}
+.story{padding:0 16px}
+.intro{padding:28px 0 8px}
+.intro .date{font-size:13px;font-weight:700;color:var(--red)}
+.intro h1{font-size:30px;line-height:1.3;font-weight:900;margin-top:6px}
+.intro .who{margin-top:8px;color:var(--mute);font-weight:700}
+.intro .who span{display:inline-block}
+.cn{display:flex;gap:20px;margin-top:16px;flex-wrap:wrap}
+.cn dt{font-size:12px;color:var(--mute);font-weight:700}
+.cn .n{font-size:22px;font-weight:900;line-height:1.2}
+.cn .s{font-size:12px;color:var(--mute)}
+.step{scroll-margin-top:42svh;padding:32px 0;border-top:1px solid var(--line)}
+.step .no{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.step .no i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);font-size:12px;font-weight:900}
+.step.on .no i{background:var(--red);border-color:var(--red);color:var(--bg)}
+.step h2{font-size:23px;line-height:1.4;font-weight:900;margin-top:10px}
+.step h2 .l2{display:block}
+.step .ph{aspect-ratio:3/2;margin-top:16px;overflow:hidden;border-radius:4px}
+.lead{margin-top:14px}
+.nums{display:flex;gap:24px;margin-top:16px;flex-wrap:wrap}
+.nums dt{font-size:12px;color:var(--mute);font-weight:700}
+.nums .n{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.nums .s{font-size:12px;color:var(--mute)}
+.tt{margin-top:18px;background:var(--wash);border-radius:4px;padding:12px 14px}
+.cap{font-size:13px;font-weight:900}
+.tt td{padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.tt tr:first-child td{border-top:0}
+.tt .v{width:6em;font-weight:900;font-variant-numeric:tabular-nums}
+.tt .k{display:block;font-weight:700}
+.tt .d{display:block;font-size:13px;color:var(--mute);line-height:1.6}
+.st-best .k:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:2px}
+.pts{list-style:none;margin-top:16px;display:grid;gap:10px}
+.pts li{padding-left:14px;border-left:2px solid var(--ink);font-size:14px;line-height:1.7}
+.pts b{display:block}
+.pts span{color:var(--mute);font-size:13px}
+.links{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-block;font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:6px 12px}
+.links a:hover{background:var(--ink);color:var(--bg)}
+.x{padding:32px 0;border-top:1px solid var(--ink)}
+.x h2{font-size:22px;font-weight:900;line-height:1.4}
+.mini{font-size:13px;font-weight:700;color:var(--red);margin-left:6px}
+.roles .go{display:inline-block;margin:8px 8px 0 0;font-size:13px;font-weight:700;text-decoration:none;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:5px 12px}
+.roles .go:after{content:" ›"}
+.note{margin-top:12px;font-size:14px}
+.credit{padding:24px 0 48px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+.credit ul{list-style:none;margin:8px 0}
+@media (min-width:900px){
+ .wrap{display:grid;grid-template-columns:1fr 560px}
+ .mapbox{height:100vh;border-bottom:0;border-right:1px solid var(--ink)}
+ .story{padding:0 48px}
+ .intro{padding:64px 0 40px}
+ .intro h1{font-size:44px}
+ .step{padding:56px 0;min-height:80vh}
+ .step h2{font-size:28px}
+}
+
+
+@media (max-width:899px){
+ .dial{right:10px;bottom:24px;padding:2px;gap:0;box-shadow:0 1px 6px rgba(0,0,0,.18);border-color:var(--line)}
+ .dn:not(.on){display:none}.dial button{width:30px;height:30px}.dn{font-size:13px}.ar{font-size:20px}
+}
+.intro h1{font-size:30px;line-height:1.15;letter-spacing:-.02em}.step h2{line-height:1.25;letter-spacing:-.01em}
+@media(min-width:900px){.intro h1{font-size:44px}}
+.step .ph img{background:#eee}.ph .pc{display:none}
+.cafe .pin{width:10px;height:10px;border-width:2px}.cafe .lb{font-size:12px}
+#map.far .pk:not(.geo) .lb{display:none}
+#map.far .pk:first-of-type .lb{display:block}
+.pair{display:grid;gap:8px;margin-top:16px}.pair .ph{margin-top:0}
+.lead{max-width:60ch}
+.x p.lead{margin-top:10px}
+a.pk-link{color:inherit}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.cafes{display:grid;gap:14px;margin-top:14px}.cf{border:1px solid #e6e2da;border-radius:12px;overflow:hidden;background:#fff}.cf .sv{display:block;width:100%;aspect-ratio:16/10;border:0;object-fit:cover;background:#eee}.cb{padding:12px 14px 14px}.cb b{font-size:17px}.cb p{margin:4px 0;font-size:15px;line-height:1.5}.cb .rt{color:#555;font-size:14px}.cb .st{color:#d93a2b;font-weight:700}.cb small{display:block;color:#999;font-size:11px;margin-top:6px}.asof{font-size:12px;color:#888;margin:0}.cf img.sv{position:static!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:16/10;transform:none!important;opacity:1!important}
+
+.tools{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.tool{display:inline-block;font:inherit;font-size:14px;font-weight:700;text-decoration:none;color:var(--bg);background:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:9px 18px;cursor:pointer}
+.tool.alt{background:var(--bg);color:var(--ink)}
+.step .ph.sm{max-width:100%}
+
+.next{margin-top:20px;padding:12px 14px;border-left:3px solid var(--red);background:var(--wash);border-radius:0 4px 4px 0;font-size:14px;line-height:1.6}
+.next .nl{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.next p+p{margin-top:2px;color:var(--mute);font-size:13px}
+.ln{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font-size:11px;font-weight:900;margin-right:6px;vertical-align:-1px}
+.cb .mini{margin-left:0;margin-right:10px;display:inline-block}
+#map.lunch .leaflet-overlay-pane{display:none}#map.lunch .pk:not(.cafe):not(.geo){display:none}
+
+.cafes.tiles{grid-template-columns:1fr 1fr;gap:10px}
+.tiles .cf .sv{aspect-ratio:4/3}
+.tiles .cb{padding:9px 10px 11px}
+.tiles .cb b{font-size:15px;line-height:1.3;display:block}
+.tiles .cb p{font-size:12.5px;line-height:1.5;margin:3px 0}
+.tiles .cb .gn{font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 2px}
+.tiles .cb .rt{font-size:12px}
+.tiles .cb .wh{color:var(--ink)}
+.tiles .cb .mini{font-size:12px;margin-right:10px}
+
+.cafes.tiles{align-items:start}
+.tiles summary{display:block;list-style:none;cursor:pointer}
+.tiles summary::-webkit-details-marker{display:none}
+.tiles summary .cb{display:block}
+.tiles summary .cb>span{display:block}
+.tiles .cb .tg{font-size:12.5px;line-height:1.4;margin:2px 0 4px}
+.tiles .cb .rt{font-size:12px;color:var(--mute)}
+.tiles .cb .op{margin-top:6px;font-size:11.5px;font-weight:900;color:var(--red)}
+.tiles .cb .op:after{content:" +"}
+.tiles details[open] .op:after{content:" \2212"}
+.tiles details[open] .op{display:none}
+.tiles .more{border-top:1px solid var(--line);padding-top:8px}
+
+.cafes.tiles{grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.tile{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid #e6e2da;border-radius:12px;overflow:hidden;padding:0;cursor:pointer}
+.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
+.tile .cb{display:block;padding:9px 10px 11px}
+.tile .gn{display:block;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.tile b{display:block;font-size:15px;line-height:1.3;margin-top:2px}
+.tile:hover,.tile:focus-visible{border-color:var(--ink)}
+dialog.pop{border:0;border-radius:14px;padding:0;width:min(92vw,420px);max-height:88vh;max-height:88svh;overflow:auto;color:var(--ink);background:#fff;margin:auto}
+dialog.pop::backdrop{background:rgba(0,0,0,.55)}
+.pop .pimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pop .pbody{padding:16px 18px 20px}
+.pop .gn{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.pop h3{font-size:22px;line-height:1.25;font-weight:900;margin:2px 0 6px}
+.pop .rt{font-size:13px;color:var(--mute);margin-top:6px}
+.pop .st{color:var(--red);font-weight:700}
+.pop .pt{font-size:15px;line-height:1.6;margin-top:10px}
+.pop .pl{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.pop .pl a{display:inline-block;font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:6px 14px}
+.pop .pc{margin-top:14px;font-size:11px;color:#999;line-height:1.5}
+.pclose{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+
+h1,h2{text-wrap:balance}
+.step h2 .l2{display:inline}
+.tt .v{width:4.4em}
+.next{font-size:13px}
+.next p+p{font-size:12px}
+.tile img,.pop .pimg{height:auto}
+
+html,body{overflow-x:hidden}
+#map{position:absolute;inset:0;overflow:hidden;background:#f2efe8}
+#map svg{display:block;width:100%;height:100%}
+#map .ly{transition:opacity .5s}#map .ly-morning,#map .ly-shibuya,#map .ly-tsukiji{opacity:0}#map.s1 .ly-morning,#map.s2 .ly-tsukiji,#map.s2 .ly-morning,#map.s3 .ly-shibuya{opacity:1}
+#map .rl{fill:none;stroke:#a9aeb4;stroke-width:7;stroke-linejoin:round;vector-effect:non-scaling-stroke}#map .rl.ty{stroke:#c3b6d3}
+#map .rd{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+#map .stn circle{fill:#fff;stroke:#2f5d9a;stroke-width:2}#map .stn rect{fill:#2f5d9a}#map .stn text{font-size:12px;font-weight:700;fill:#fff}
+#map .car{fill:none;stroke:var(--red);stroke-width:3;stroke-dasharray:8 6;vector-effect:non-scaling-stroke;opacity:.85}
+#map .walk{fill:none;stroke:var(--red);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#map .pk circle{fill:#fff;stroke:var(--ink);stroke-width:3}#map .pk .nn{font-size:12px;font-weight:900;text-anchor:middle;fill:var(--ink)}
+#map .pk.on circle{fill:var(--red);stroke:var(--red)}#map .pk.on .nn{fill:#fff}
+#map .lbt{font-size:13px;font-weight:900;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#map .bf{display:none}#map .bf circle{fill:#fff;stroke:var(--red);stroke-width:2.5}#map .bf text{font-size:12px;font-weight:900;text-anchor:middle;fill:var(--red)}
+#map.bfon .bf{display:block}#map.bfon .car{display:none}#map.bfon .pk[data-n="2"]{display:none}
+#map.far .stn,#map.far .lbt{display:none}#map .geo{display:none}#map.far .geo{display:block}#map .geo text{font-size:13px;font-weight:700;letter-spacing:.2em;fill:var(--mute);paint-order:stroke;stroke:#f2efe8;stroke-width:4px}
+.mapnote{position:absolute;left:12px;bottom:10px;z-index:4;font-size:11px;color:var(--mute)}
+#map .ly{image-rendering:auto}
+.tile.shop{cursor:default}.tile.shop:hover{border-color:#e6e2da}.tile .wh{display:block;font-size:12.5px;font-weight:700;margin-top:3px}.tile .sd{display:block;font-size:12.5px;line-height:1.45;color:var(--mute);margin-top:3px}
+.mapcr{position:absolute;right:8px;bottom:6px;z-index:4;font-size:10px;color:#555;background:rgba(255,255,255,.8);padding:1px 5px;border-radius:3px}
+</style></head><body><div class="wrap">
+<div class="mapbox"><div id="map" aria-label="Map of the day"><svg id="msvg" viewBox="201 159 7531 2872" preserveAspectRatio="xMidYMid meet"><image class="ly ly-overview" href="img/map-overview.jpg" x="-1635.7" y="-1498.7" width="10528.3" height="5485.5" preserveAspectRatio="none"/><image class="ly ly-morning" href="img/map-morning.jpg" x="5272.0" y="174.5" width="2632.1" height="1371.3" preserveAspectRatio="none"/><image class="ly ly-shibuya" href="img/map-shibuya.jpg" x="180.0" y="1324.3" width="1316.0" height="1362.8" preserveAspectRatio="none"/><image class="ly ly-tsukiji" href="img/map-tsukiji.jpg" x="7057.9" y="957.9" width="329.0" height="171.4" preserveAspectRatio="none"/><path class="car" d="M6021.2 658.8 Q6626.75 1119.1999999999998 7232.3 1059.6"/><path class="car" d="M7232.3 1059.6 C5432.3 2959.6 2750.1 2320.5 950.1 1720.5"/><path class="car" d="M794.0 1437.0 Q1694.0 1984.0 1113.8 2531.0"/><polyline class="walk" points="950.1,1720.5 840.1,1718.5 775.4,1743.0 701.0,1794.6 701.0,1691.4 694.5,1610.9 743.0,1549.6 781.8,1494.8 794.0,1437.0"/><g class="sc stn" transform="translate(1049.3 1886.1)"><circle r="4"/><rect x="8" y="-9" width="91" height="18" rx="2"/><text x="13" y="4.5">Shibuya Stn</text></g><g class="sc stn" transform="translate(1194.1 2984.6)"><circle r="4"/><rect x="8" y="-9" width="114" height="18" rx="2"/><text x="13" y="4.5">Daikanyama Stn</text></g><g class="sc stn" transform="translate(6178.4 965.3)"><circle r="4"/><rect x="8" y="-9" width="106" height="18" rx="2"/><text x="13" y="4.5">Shimbashi Stn</text></g><g class="sc bf" transform="translate(7237.6 1014.6)"><circle r="10"/><text y="4">a</text></g><g class="sc bf" transform="translate(7243.1 1095.5)"><circle r="10"/><text y="4">b</text></g><g class="sc bf" transform="translate(7215.1 1068.2)"><circle r="10"/><text y="4">c</text></g><g class="sc bf" transform="translate(7249.5 1078.6)"><circle r="10"/><text y="4">d</text></g><g class="sc bf" transform="translate(7222.1 1034.2)"><circle r="10"/><text y="4">e</text></g><g class="sc pk" data-n="1" transform="translate(6021.2 658.8)"><circle r="11"/><text class="nn" y="4.5">1</text><text class="lbt d-l" x="-16" y="5" text-anchor="end">Hotel</text></g><g class="sc pk" data-n="2" transform="translate(7232.3 1059.6)"><circle r="11"/><text class="nn" y="4.5">2</text><text class="lbt d-r" x="16" y="5">Tsukiji</text></g><g class="sc pk" data-n="3" transform="translate(950.1 1720.5)"><circle r="11"/><text class="nn" y="4.5">3</text><text class="lbt d-r" x="16" y="5">Main street</text></g><g class="sc pk" data-n="4" transform="translate(701.0 1794.6)"><circle r="11"/><text class="nn" y="4.5">4</text><text class="lbt d-l" x="-16" y="5" text-anchor="end">Dogenzaka</text></g><g class="sc pk" data-n="5" transform="translate(794.0 1437.0)"><circle r="11"/><text class="nn" y="4.5">5</text><text class="lbt d-l" x="-16" y="5" text-anchor="end">PARCO</text></g><g class="sc pk" data-n="6" transform="translate(1113.8 2531.0)"><circle r="11"/><text class="nn" y="4.5">6</text><text class="lbt d-r" x="16" y="5">Taiko</text></g><g class="sc geo" transform="translate(452.3 1220.4)"><text text-anchor="middle">SHIBUYA</text></g><g class="sc geo" transform="translate(7345.4 1386.9)"><text text-anchor="middle">TSUKIJI</text></g></svg></div>
+<p class="where"><small>Mon, December 21</small><b>The whole day</b></p><p class="mapcr">© OpenStreetMap contributors</p>
+<nav class="dial" aria-label="Switch stop"><button type="button" class="ar" data-d="-1" aria-label="Previous stop">&lsaquo;</button><div class="nums-r"><button type="button" class="dn" data-i="0" aria-label="Mon, December 21">0</button><button type="button" class="dn" data-i="1" aria-label="10:00">1</button><button type="button" class="dn" data-i="2" aria-label="10:10">2</button><button type="button" class="dn" data-i="3" aria-label="11:20">3</button><button type="button" class="dn" data-i="4" aria-label="12:00">4</button><button type="button" class="dn" data-i="5" aria-label="13:00">5</button></div><button type="button" class="ar" data-d="1" aria-label="Next stop">&rsaquo;</button></nav></div>
+<main class="story"><header class="intro"><p class="date">Monday, December 21 · 10:00 to 13:00</p><h1>Your first day in Tokyo</h1>
+<p class="who">The Katz family, with Yuuki. Tsukiji breakfast, Shibuya on foot, Pokémon and Nintendo at PARCO, and a taiko class.</p>
+<dl class="cn"><div><dt>Pick-up</dt><dd class="n">10:00</dd><dd class="s">The Blossom Hibiya</dd></div><div><dt>Taiko class</dt><dd class="n">13:00</dd><dd class="s">Daikanyama</dd></div></dl>
+<div class="tools"><a class="tool" href="katz-tokyo-dec21.pdf" target="_blank" rel="noopener">Open the PDF (A4, 1 page)</a><a class="tool alt" href="tsukiji-breakfast.png" target="_blank" rel="noopener">Breakfast picks (image)</a></div></header>
+
+<article class="step" data-i="0"><p class="no"><i>0</i>The whole day</p><h2>One easy day, <span class="l2">10:00 to <em>13:00</em></span></h2>
+<p class="lead">A quick breakfast at the Tsukiji fish market, a walk through the busiest corner of Shibuya, the Pokémon Center and Nintendo TOKYO at PARCO, then your taiko drumming class in Daikanyama. A car takes us between the areas, so there are no trains to work out after your early flight.</p>
+<div class="tt"><p class="cap">The day</p><table><tr class="st-plain"><td class="v">10:00</td><td><span class="k">Pick-up, Blossom Hibiya</span></td></tr><tr class="st-plain"><td class="v">10:10</td><td><span class="k">Tsukiji, quick breakfast</span></td></tr><tr class="st-plain"><td class="v">10:50</td><td><span class="k">By car to Shibuya</span></td></tr><tr class="st-plain"><td class="v">11:20</td><td><span class="k">Main street and Dogenzaka</span></td></tr><tr class="st-plain"><td class="v">12:00</td><td><span class="k">PARCO: Pokémon and Nintendo</span></td></tr><tr class="st-plain"><td class="v">12:25</td><td><span class="k">Car from PARCO</span></td></tr><tr class="st-plain"><td class="v">13:00</td><td><span class="k">Taiko class</span></td></tr></table></div>
+<ul class="pts"><li><b>Good for</b><span>Fresh market food, a first look at Shibuya, Pokémon and Nintendo at PARCO, and a hands-on taiko class.</span></li>
+<li><b>Keep in mind</b><span>Times are approximate and can move on the day. Lunch is still being arranged.</span></li></ul>
+<ul class="links"><li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=The+Blossom+Hibiya&amp;destination=Eva+Kestner+International+Taiko+Drum+Academy&amp;waypoints=Tsukiji+Outer+Market%7CShibuya+PARCO&amp;travelmode=driving" target="_blank" rel="noopener">Open the whole route in Google Maps</a></li></ul></article>
+
+<article class="step" data-i="1"><p class="no"><i>1</i>10:00</p><h2>Pick-up at <em>your hotel</em></h2>
+<p class="lead">I meet you at The Blossom Hibiya at 10:00. A car is waiting for us, and the first stop, Tsukiji, is about 10 minutes away.</p>
+<dl class="nums"><div><dt>Meet</dt><dd class="n">10:00</dd><dd class="s">The Blossom Hibiya</dd></div><div><dt>By car</dt><dd class="n">10 min</dd><dd class="s">to Tsukiji</dd></div></dl>
+<ul class="links"><li><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Blossom+Hibiya" target="_blank" rel="noopener">Hotel on Google Maps</a></li></ul>
+<div class="next"><p class="nl">Next</p><p>By car to the Tsukiji Outer Market, about 10 min</p></div></article>
+
+<article class="step" data-i="2"><p class="no"><i>2</i>10:10</p><h2><em>Breakfast</em> in Tsukiji, pick one</h2>
+<div class="ph"><img src="img/tsukiji.jpg" alt="A busy lane in the Tsukiji Outer Market"></div>
+<p class="lead">About 30 minutes for a light, quick breakfast. All five places are open on Monday morning and sit within about 100 m of each other, so you can also try two. Tap a photo for details, and tell me what you feel like when we arrive.</p>
+<div class="cafes tiles"><button type="button" class="tile" data-pop="pop-a"><img src="img/kaisendon.jpg" alt="Example photo: seafood rice bowl" loading="lazy"><span class="cb"><span class="gn">A · seafood rice bowls</span><b>Tsukiji Kanno</b></span></button><button type="button" class="tile" data-pop="pop-b"><img src="img/yamacho.jpg" alt="Tamagoyaki being made at Tsukiji Yamacho" loading="lazy"><span class="cb"><span class="gn">B · tamagoyaki on a stick</span><b>Tsukiji Yamacho</b></span></button><button type="button" class="tile" data-pop="pop-c"><img src="img/onigiri.jpg" alt="Example photo: rice balls" loading="lazy"><span class="cb"><span class="gn">C · big rice balls</span><b>Onigiri Marutoyo</b></span></button><button type="button" class="tile" data-pop="pop-d"><img src="img/cafe.jpg" alt="Example photo: coffee and a breakfast sandwich" loading="lazy"><span class="cb"><span class="gn">D · toast, sandwiches, coffee</span><b>Tsukiji Peppers Cafe</b></span></button><button type="button" class="tile" data-pop="pop-e"><img src="img/matcha.jpg" alt="Example photo: matcha latte" loading="lazy"><span class="cb"><span class="gn">E · matcha to go</span><b>Matcha stand IPPUKU</b></span></button></div>
+<p class="note" style="font-size:13px;color:var(--mute)">Monday hours checked on December 20. Small market stalls can sell out or close early.</p>
+<ul class="links"><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tsukiji+Outer+Market" target="_blank" rel="noopener">Tsukiji Outer Market on Google Maps</a></li></ul>
+<div class="next"><p class="nl">Next</p><p>By car to Shibuya, 20 to 30 min</p><p>We leave Tsukiji at about 10:50.</p></div></article>
+
+<article class="step" data-i="3"><p class="no"><i>3</i>11:20</p><h2>Shibuya on foot: <em>main street and Dogenzaka</em></h2>
+<div class="ph"><img src="img/crossing.jpg" alt="The Shibuya scramble crossing"></div>
+<p class="lead">The car drops us on the main street, close to the famous crossing. From there we walk up Dogenzaka, the busy slope next to Shibuya 109, then through the side streets of Udagawacho up to PARCO. Plenty to look at, and we stop wherever you like.</p>
+<ul class="links"><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Dogenzaka+Shibuya" target="_blank" rel="noopener">Dogenzaka on Google Maps</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shibuya+Scramble+Crossing" target="_blank" rel="noopener">Shibuya Crossing</a></li></ul>
+<div class="next"><p class="nl">Next</p><p>Walk to Shibuya PARCO</p></div></article>
+
+<article class="step" data-i="4"><p class="no"><i>4</i>12:00</p><h2>PARCO: <em>Pokémon and Nintendo</em></h2>
+<div class="ph"><img src="img/parco.jpg" alt="The Shibuya PARCO building from above"></div>
+<p class="lead">Shibuya PARCO has two big game stores side by side on the 6th floor: the Pokémon Center and Nintendo TOKYO, Nintendo's official store. Take your time on that floor, then look around the rest of PARCO if you like. The car picks us up in front of PARCO at about 12:25.</p>
+<div class="cafes tiles"><div class="tile shop"><img src="img/pokecen.jpg" alt="The entrance of Pokémon Center Shibuya, with a life-size Mewtwo" loading="lazy"><span class="cb"><span class="gn">6F · Pokémon</span><b>Pokémon Center Shibuya</b><span class="wh">Open 10:00 to 21:00</span><span class="sd">Pokémon plush toys, cards and goods. A life-size Mewtwo stands at the entrance.</span></span></div>
+<div class="tile shop"><img src="img/nintendo.jpg" alt="Inside Nintendo TOKYO, Nintendo's official store" loading="lazy"><span class="cb"><span class="gn">6F · Nintendo</span><b>Nintendo TOKYO</b><span class="wh">Open 10:00 to 21:00</span><span class="sd">Nintendo's official store, with goods from Mario, Zelda, Animal Crossing and more.</span></span></div></div>
+<dl class="nums"><div><dt>Both stores</dt><dd class="n">6F</dd><dd class="s">Shibuya PARCO</dd></div><div><dt>Car pick-up</dt><dd class="n">12:25</dd><dd class="s">in front of PARCO</dd></div></dl>
+<p class="note" style="font-size:13px;color:var(--mute)">Store hours from the official Pokémon Center and Nintendo sites, checked on December 20. The rest of PARCO opens at 11:00.</p>
+<ul class="links"><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shibuya+PARCO" target="_blank" rel="noopener">PARCO on Google Maps</a></li><li><a href="https://shop.pokemon.co.jp/en/shop/pokemoncenter-shibuya/" target="_blank" rel="noopener">Pokémon Center Shibuya</a></li><li><a href="https://www.nintendo.com/jp/officialstore/index.html" target="_blank" rel="noopener">Nintendo TOKYO</a></li></ul>
+<div class="next"><p class="nl">Next</p><p>By car to the taiko studio, 10 to 15 min</p><p>We arrive at about 12:45.</p></div></article>
+
+<article class="step" data-i="5"><p class="no"><i>5</i>13:00</p><h2>Your <em>taiko</em> class</h2>
+<div class="ph"><img src="img/taiko.jpg" alt="A drummer playing a taiko drum"></div>
+<p class="lead">The Eva Kestner Taiko Drum Academy, in a quiet street in Daikanyama. The car drops us nearby at about 12:45, and the class starts at 13:00. This is where we say goodbye.</p>
+<ul class="pts"><li><b>When you arrive</b><span>Go downstairs in the building at 11-1 Uguisudanicho, Shibuya, and put your shoes in the shoe box.</span></li>
+<li><b>Bring</b><span>Comfortable clothes and a water bottle.</span></li>
+<li><b>Be on time</b><span>There are seven people in the class, so we arrive on time.</span></li>
+</ul>
+<ul class="links"><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Eva+Kestner+International+Taiko+Drum+Academy" target="_blank" rel="noopener">Taiko studio on Google Maps</a></li><li><a href="https://www.eva-kestner.com/" target="_blank" rel="noopener">eva-kestner.com</a></li></ul></article>
+
+<footer class="credit"><p class="note" style="margin:0 0 10px">Times are approximate and can move on the day. Message Yuuki if you want to change anything.</p><details><summary>Photo credits</summary><ul><li>Tsukiji Outer Market -06.jpg by Aimaimyi, CC BY-SA 3.0</li><li>1 shibuya crossing 2012.jpg by chensiyuan, CC BY-SA 4.0</li><li>Shibuya Parco 2020.jpg by Dick Thomas Johnson, CC BY 2.0</li><li>Taiko drum.jpg by Elijah van der Giessen, CC BY 2.0</li><li>Pokémon Center Shibuya (52506444865).jpg by Dick Thomas Johnson, CC BY 2.0</li><li>Nintendo Tokyo (PXL 20231220 022538554).jpg by IagoQnsi, CC BY 4.0</li><li>Kaisendon.jpg by 海鮮ドン, CC BY-SA 4.0</li><li>Tsukiji Market 2017 (38052266396).jpg by Kent Wang, CC BY-SA 2.0</li><li>Onigiri 002.jpg by Ocdp, CC0</li><li>Coffee and breakfast sandwich.jpg by Kurt Kaiser, CC0</li><li>Matcha latte in Totaro café Kyoto Japan.jpg by Derjochenmeyer, CC BY-SA 4.0</li></ul><p>Photos via Wikimedia Commons. Map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p></details></footer></main></div>
+<script>
+const V=[[201.0, 158.8, 7531.3, 2872.2], [5761.2, 398.8, 1731.1, 920.8], [7142.4, 963.6, 160, 160], [574.5, 1324.3, 495.6, 597.6], [544.5, 1324.3, 399.5, 554.4], [624.0, 1324.3, 659.8, 1362.8]],D=["Mon, December 21", "10:00", "10:10", "11:20", "12:00", "13:00"],WH=["The whole day", "Pick-up, The Blossom Hibiya", "Breakfast in Tsukiji", "Main street and Dogenzaka", "PARCO: Pok\u00e9mon and Nintendo", "Taiko class"];
+const svg=document.getElementById('msvg'),map=document.getElementById('map'),where=document.querySelector('.where');
+let cur=-1,vb=V[0].slice(),anim=null;
+function scaleLabels(){const k=vb[2]/svg.clientWidth,k2=vb[3]/svg.clientHeight,s=(svg.getAttribute('preserveAspectRatio')||'').indexOf('slice')>0?Math.min(k,k2):Math.max(k,k2);
+ svg.querySelectorAll('.sc').forEach(g=>{const t=g.getAttribute('transform').replace(/ scale\([^)]*\)/,'');g.setAttribute('transform',t+' scale('+s.toFixed(3)+')')})}
+function setVB(a){vb=a;svg.setAttribute('viewBox',a.map(v=>v.toFixed(1)).join(' '));scaleLabels()}
+function fly(to){cancelAnimationFrame(anim);const fr=vb.slice(),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1:800;
+ const step=n=>{let p=Math.min(1,(n-t0)/dur);p=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;setVB(fr.map((v,i)=>v+(to[i]-v)*p));if(p<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+const pk=[...svg.querySelectorAll('.pk')];
+function go(i){if(i===cur)return;cur=i;map.classList.toggle('far',i===0);map.classList.toggle('s1',i===1);map.classList.toggle('s2',i===2);map.classList.toggle('s3',i>=3);map.classList.toggle('bfon',i===2);svg.setAttribute('preserveAspectRatio',i===2?'xMidYMid slice':'xMidYMid meet');
+ pk.forEach(g=>{const n=+g.dataset.n;g.classList.toggle('on',(i===1&&n===1)||(i===2&&n===2)||(i===3&&(n===3||n===4))||(i===4&&n===5)||(i===5&&n===6))});
+ document.querySelectorAll('.step').forEach((s,j)=>s.classList.toggle('on',j===i));
+ document.querySelectorAll('.dn').forEach((b,j)=>b.classList.toggle('on',j===i));
+ document.querySelectorAll('.ar').forEach(b=>b.disabled=(i+ +b.dataset.d<0||i+ +b.dataset.d>=V.length));
+ where.firstChild.textContent=D[i];where.lastChild.textContent=WH[i];fly(V[i])}
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)go(+en.target.dataset.i)}),{rootMargin:'-55% 0px -40% 0px'});
+document.querySelectorAll('.step').forEach(s=>io.observe(s));
+const line=()=>innerWidth>=900?0:document.querySelector('.mapbox').getBoundingClientRect().height;
+const jump=i=>{const st=document.querySelector('.step[data-i="'+i+'"]');if(st){scrollBy({top:st.getBoundingClientRect().top-line(),behavior:'smooth'});go(i)}};
+document.querySelectorAll('.dn').forEach(b=>b.onclick=()=>jump(+b.dataset.i));
+document.querySelectorAll('.ar').forEach(b=>b.onclick=()=>jump(Math.max(0,Math.min(V.length-1,Math.max(cur,0)+ +b.dataset.d))));
+addEventListener('resize',scaleLabels);setVB(V[0]);go(0);
+</script><dialog class="pop" id="pop-a" aria-label="Tsukiji Kanno"><button type="button" class="pclose" aria-label="Close">✕</button><img class="pimg" src="img/kaisendon.jpg" alt="Example photo: seafood rice bowl"><div class="pbody"><p class="gn">seafood rice bowls</p><h3>Tsukiji Kanno</h3><p class="pt">Seafood rice bowls with tuna, salmon roe and sea urchin. A proper sit-down bowl, but quick, about 15 to 20 minutes.</p><p class="rt">Open Monday 4:30 to 16:30<br>All five are within about 100 m</p><p class="pl"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tsukiji+Kanno+Tsukiji" target="_blank" rel="noopener">Map ↗</a></p><p class="pc">Photo: example of the dish, not the shop. Kaisendon.jpg by 海鮮ドン, CC BY-SA 4.0</p></div></dialog><dialog class="pop" id="pop-b" aria-label="Tsukiji Yamacho"><button type="button" class="pclose" aria-label="Close">✕</button><img class="pimg" src="img/yamacho.jpg" alt="Tamagoyaki being made at Tsukiji Yamacho"><div class="pbody"><p class="gn">tamagoyaki on a stick</p><h3>Tsukiji Yamacho</h3><p class="pt">The famous sweet Japanese omelette, sold hot on a stick. Eat it standing at the stall. Two minutes.</p><p class="rt">Open Monday 6:50 to 14:30<br>All five are within about 100 m</p><p class="pl"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tsukiji+Yamacho+Tsukiji" target="_blank" rel="noopener">Map ↗</a></p><p class="pc">Photo: Tsukiji Yamacho in 2017. Tsukiji Market 2017 (38052266396).jpg by Kent Wang, CC BY-SA 2.0</p></div></dialog><dialog class="pop" id="pop-c" aria-label="Onigiri Marutoyo"><button type="button" class="pclose" aria-label="Close">✕</button><img class="pimg" src="img/onigiri.jpg" alt="Example photo: rice balls"><div class="pbody"><p class="gn">big rice balls</p><h3>Onigiri Marutoyo</h3><p class="pt">Big rice balls with many fillings, made in front of you. Good to eat while walking around.</p><p class="rt">Open Monday 7:00 to 13:00<br>All five are within about 100 m</p><p class="pl"><a href="https://www.google.com/maps/search/?api=1&amp;query=Onigiri+Marutoyo+Tsukiji" target="_blank" rel="noopener">Map ↗</a></p><p class="pc">Photo: example of the dish, not the shop. Onigiri 002.jpg by Ocdp, CC0</p></div></dialog><dialog class="pop" id="pop-d" aria-label="Tsukiji Peppers Cafe"><button type="button" class="pclose" aria-label="Close">✕</button><img class="pimg" src="img/cafe.jpg" alt="Example photo: coffee and a breakfast sandwich"><div class="pbody"><p class="gn">toast, sandwiches, coffee</p><h3>Tsukiji Peppers Cafe</h3><p class="pt">Toast, sandwiches and coffee, if you want a simple Western breakfast with a seat.</p><p class="rt">Open Monday 6:30 to 17:00<br>All five are within about 100 m</p><p class="pl"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tsukiji+Peppers+Cafe+Tsukiji" target="_blank" rel="noopener">Map ↗</a></p><p class="pc">Photo: example of the dish, not the shop. Coffee and breakfast sandwich.jpg by Kurt Kaiser, CC0</p></div></dialog><dialog class="pop" id="pop-e" aria-label="Matcha stand IPPUKU"><button type="button" class="pclose" aria-label="Close">✕</button><img class="pimg" src="img/matcha.jpg" alt="Example photo: matcha latte"><div class="pbody"><p class="gn">matcha to go</p><h3>Matcha stand IPPUKU</h3><p class="pt">Matcha and matcha latte to go, a nice way to finish or to carry while you walk.</p><p class="rt">Open Monday 8:00 to 16:00<br>All five are within about 100 m</p><p class="pl"><a href="https://www.google.com/maps/search/?api=1&amp;query=Matcha+stand+IPPUKU+Tsukiji" target="_blank" rel="noopener">Map ↗</a></p><p class="pc">Photo: example of the drink, not the shop. Matcha latte in Totaro café Kyoto Japan.jpg by Derjochenmeyer, CC BY-SA 4.0</p></div></dialog><script>document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){document.getElementById(t.dataset.pop).showModal()})});document.querySelectorAll('dialog.pop').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()});d.querySelector('.pclose').addEventListener('click',function(){d.close()})});</script></body></html>
